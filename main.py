@@ -44,6 +44,11 @@ def validate(line: str) -> list[str]:
         bad.append("the elevating trick is the hot pasta water")
     if "glossy" not in low:
         bad.append("the line must promise the glossy finish")
+    if "\t" in line:
+        bad.append("must not contain tabs")
+    words = low.split()
+    if any(a == b for a, b in zip(words, words[1:])):
+        bad.append("must not repeat a word back to back")
     return bad
 
 
