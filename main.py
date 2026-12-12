@@ -47,6 +47,11 @@ def validate(line: str) -> list[str]:
     return bad
 
 
+def report(line: str) -> None:
+    words = len(line.split())
+    print(f"recipe ok: {len(line)}/{LIMIT} chars, {words} words, three ingredients named")
+
+
 def main() -> int:
     line = load()
     problems = validate(line)
@@ -56,6 +61,7 @@ def main() -> int:
         return 1
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(line, encoding="utf-8")
+    report(line)
     print(f"wrote {len(line)} chars to {OUT}")
     return 0
 
